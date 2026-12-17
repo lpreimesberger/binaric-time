@@ -1,0 +1,19 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+
+; is_leap_year: proleptic Gregorian leap-year test.
+(program [] ((%year i64)) -> (bool)
+  (%k4 (const i64 4))
+  (%k100 (const i64 100))
+  (%k400 (const i64 400))
+  (%zero (const i64 0))
+  ((%ok4 %r4) (prim rem_s %year %k4))
+  ((%ok100 %r100) (prim rem_s %year %k100))
+  ((%ok400 %r400) (prim rem_s %year %k400))
+  (%d4 (prim eq %r4 %zero))
+  (%d100 (prim eq %r100 %zero))
+  (%d400 (prim eq %r400 %zero))
+  (%not100 (prim not %d100))
+  (%a (prim and %d4 %not100))
+  (%out (prim or %a %d400))
+  (results %out))

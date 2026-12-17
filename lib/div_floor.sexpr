@@ -1,0 +1,15 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+
+; div_floor: mathematical floor division. For n > 0, returns floor(a / n)
+; (rounds toward negative infinity), so negative dividends stay consistent
+; with calendar/epoch math. Truncating div_s + sign fix.
+(program [] ((%a i64) (%n i64)) -> (i64)
+  ((%okq %q) (prim div_s %a %n))
+  ((%okr %r) (prim rem_s %a %n))
+  (%zero (const i64 0))
+  (%neg (prim lt %r %zero))
+  (%one (const i64 1))
+  (%adj (select %neg %one %zero))
+  (%out (prim sub %q %adj))
+  (results %out))

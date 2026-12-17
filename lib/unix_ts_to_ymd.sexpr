@@ -1,0 +1,8 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+
+; unix_ts_to_ymd: broken-down (year, month, day) for a Unix timestamp.
+(program [] ((%ts i64)) -> (i64 i64 i64)
+  (%days (call @unix_ts_to_days %ts))
+  ((%y %m %d) (call @civil_from_days %days))
+  (results %y %m %d))

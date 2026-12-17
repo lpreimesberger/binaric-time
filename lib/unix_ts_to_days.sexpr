@@ -1,0 +1,10 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+
+; unix_ts_to_days: whole days since 1970-01-01 for a Unix timestamp
+; (seconds since the epoch), using floor division so pre-1970 timestamps
+; round correctly.
+(program [] ((%ts i64)) -> (i64)
+  (%spd (const i64 86400))
+  (%d (call @div_floor %ts %spd))
+  (results %d))

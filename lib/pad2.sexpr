@@ -1,0 +1,12 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+
+; pad2: zero-pads a non-negative number < 100 to two decimal digits.
+(program [] ((%n i64)) -> (str)
+  (%s (prim i64_to_str %n))
+  (%k10 (const i64 10))
+  (%lt10 (prim lt %n %k10))
+  (%z (const str "0"))
+  (%p (prim str_concat %z %s))
+  (%out (select %lt10 %p %s))
+  (results %out))

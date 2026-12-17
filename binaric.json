@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "binaric-time",
+  "license": "MIT",
+  "copyright": [
+    "Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp"
+  ],
+  "store": ".binaric",
+  "roots": {
+    "div_floor": "div_floor",
+    "mod_floor": "mod_floor",
+    "is_leap_year": "is_leap_year",
+    "days_in_month": "days_in_month",
+    "days_from_civil": "days_from_civil",
+    "civil_from_days": "civil_from_days",
+    "weekday_from_days": "weekday_from_days",
+    "unix_ts_to_days": "unix_ts_to_days",
+    "unix_ts_to_secs": "unix_ts_to_secs",
+    "unix_ts_to_ymd": "unix_ts_to_ymd",
+    "pad2": "pad2",
+    "weekday_name": "weekday_name",
+    "month_name": "month_name",
+    "http_date": "http_date"
+  },
+  "targets": {
+    "lib": {
+      "kind": "bundle",
+      "roots": ["*"],
+      "out": "dist/binaric-time.bnr"
+    }
+  },
+  "tests": [
+    { "name": "leap-2000", "root": "is_leap_year", "args": [2000], "expect_bool": true },
+    { "name": "leap-1900", "root": "is_leap_year", "args": [1900], "expect_bool": false },
+    { "name": "leap-2024", "root": "is_leap_year", "args": [2024], "expect_bool": true },
+    { "name": "leap-2023", "root": "is_leap_year", "args": [2023], "expect_bool": false },
+
+    { "name": "dim-2024-02", "root": "days_in_month", "args": [2024, 2], "expect_i64": 29 },
+    { "name": "dim-2023-02", "root": "days_in_month", "args": [2023, 2], "expect_i64": 28 },
+    { "name": "dim-2024-04", "root": "days_in_month", "args": [2024, 4], "expect_i64": 30 },
+    { "name": "dim-2024-12", "root": "days_in_month", "args": [2024, 12], "expect_i64": 31 },
+    { "name": "dim-2000-02", "root": "days_in_month", "args": [2000, 2], "expect_i64": 29 },
+    { "name": "dim-2100-02", "root": "days_in_month", "args": [2100, 2], "expect_i64": 28 },
+
+    { "name": "dfc-epoch", "root": "days_from_civil", "args": [1970, 1, 1], "expect_i64": 0 },
+    { "name": "dfc-1994", "root": "days_from_civil", "args": [1994, 11, 6], "expect_i64": 9075 },
+    { "name": "dfc-2026", "root": "days_from_civil", "args": [2026, 1, 1], "expect_i64": 20454 },
+
+    { "name": "cfd-epoch-year", "root": "civil_from_days", "args": [0], "expect_i64": 1970 },
+    { "name": "cfd-2026-year", "root": "civil_from_days", "args": [20454], "expect_i64": 2026 },
+
+    { "name": "wfd-epoch", "root": "weekday_from_days", "args": [0], "expect_i64": 4 },
+    { "name": "wfd-1994-sun", "root": "weekday_from_days", "args": [9075], "expect_i64": 0 },
+
+    { "name": "div-floor-neg", "root": "div_floor", "args": [-1, 7], "expect_i64": -1 },
+    { "name": "mod-floor-neg", "root": "mod_floor", "args": [-1, 7], "expect_i64": 6 },
+
+    { "name": "utd-days", "root": "unix_ts_to_days", "args": [784111777], "expect_i64": 9075 },
+    { "name": "uts-secs", "root": "unix_ts_to_secs", "args": [784111777], "expect_i64": 31777 },
+
+    { "name": "pad2-6", "root": "pad2", "args": [6], "expect_str": "06" },
+    { "name": "pad2-37", "root": "pad2", "args": [37], "expect_str": "37" },
+
+    { "name": "weekday-name-thu", "root": "weekday_name", "args": [4], "expect_str": "Thu" },
+    { "name": "month-name-nov", "root": "month_name", "args": [11], "expect_str": "Nov" },
+
+    { "name": "http-date-epoch", "root": "http_date", "args": [0], "expect_str": "Thu, 01 Jan 1970 00:00:00 GMT" },
+    { "name": "http-date-1994", "root": "http_date", "args": [784111777], "expect_str": "Sun, 06 Nov 1994 08:49:37 GMT" },
+    { "name": "http-date-leap-day", "root": "http_date", "args": [1709164800], "expect_str": "Thu, 29 Feb 2024 00:00:00 GMT" },
+    { "name": "http-date-max", "root": "http_date", "args": [253402300799], "expect_str": "Fri, 31 Dec 9999 23:59:59 GMT" }
+  ]
+}

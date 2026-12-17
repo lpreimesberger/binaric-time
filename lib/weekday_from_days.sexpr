@@ -1,0 +1,11 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+
+; weekday_from_days: day of week for days since 1970-01-01.
+; Returns 0=Sunday .. 6=Saturday. 1970-01-01 (days=0) is a Thursday (4).
+(program [] ((%days i64)) -> (i64)
+  (%k4 (const i64 4))
+  (%k7 (const i64 7))
+  (%t (prim add %days %k4))
+  (%wd (call @mod_floor %t %k7))
+  (results %wd))

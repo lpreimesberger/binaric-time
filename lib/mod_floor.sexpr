@@ -1,0 +1,12 @@
+; SPDX-FileCopyrightText: Copyright (c) 2026 Lee Preimesberger and Creative Artistic Technology Camp
+; SPDX-License-Identifier: MIT
+
+; mod_floor: mathematical floor modulus. For n > 0, returns a % n in [0, n),
+; always non-negative, unlike truncating rem_s which shares the dividend's sign.
+(program [] ((%a i64) (%n i64)) -> (i64)
+  ((%okr %r) (prim rem_s %a %n))
+  (%zero (const i64 0))
+  (%neg (prim lt %r %zero))
+  (%fix (select %neg %n %zero))
+  (%out (prim add %r %fix))
+  (results %out))
